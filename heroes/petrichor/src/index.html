@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Petrichor. Dry is overrated.</title>
+<meta name="description" content="A trail bike built for the hour after the rain. An endless wet descent, rendered live.">
+<meta name="theme-color" content="#0d1110">
+<style>/*STYLE*/</style>
+</head>
+<body class="loading">
+<canvas id="view" aria-label="A mountain biker in a yellow jacket riding a wet forest trail that never ends. Press and hold to stop time."></canvas>
+<div id="poster" aria-hidden="true"></div>
+<header>
+ <a class="mark" href="#top" aria-label="Petrichor">Petrichor</a>
+ <nav>
+  <button id="sound" aria-pressed="false">Sound off</button>
+  <button id="pause" aria-pressed="false">Pause</button>
+ </nav>
+</header>
+<main id="top">
+ <h1><span class="ln"><span>Dry is</span></span><span class="ln"><span>overrated</span></span></h1>
+ <div class="foot">
+  <p>A trail bike built for the hour after the rain.</p>
+  <button id="walk" class="cta">Walk around the bike</button>
+ </div>
+</main>
+<p id="hint"><i></i><span>Press and hold to stop the rain</span></p>
+<section id="tour" aria-label="The bike up close" inert>
+ <div class="stops" role="tablist"></div>
+ <p id="line" aria-live="polite"></p>
+ <button id="ride" class="cta">Ride on</button>
+</section>
+<div id="load" role="progressbar" aria-label="Loading the mountain" aria-valuemin="0" aria-valuemax="100"><b></b></div>
+<noscript><style>body.loading #poster{opacity:1}#load,#hint,#walk,nav{display:none!important}h1 .ln>span{transform:none!important}</style></noscript>
+<script>/*SCRIPT*/</script>
+<!--CREDITS-->
+</body></html>

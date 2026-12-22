@@ -1,0 +1,12 @@
+/* First frame during the offline shader and geometry build */
+#firstLight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:cover;object-position:67.5% 50%}
+#view{display:block}
+body.starting #view{opacity:0}
+body.starting .actions,body.starting footer{visibility:hidden}
+body.starting #tour{visibility:hidden}
+body.starting #status{left:var(--edge);bottom:var(--pad);display:flex;align-items:center;min-height:42px;font:500 12px Mono,monospace;letter-spacing:.09em;text-transform:uppercase;max-width:75%}
+body.starting #status:before{content:"";display:block;width:9px;height:9px;margin-right:12px;background:var(--acid);transform:skew(-11deg);flex-shrink:0}
+@media(max-aspect-ratio:97/100){
+ #firstLight{object-position:50.4% 56.6%}
+ body.starting #status{font-size:10px}
+}

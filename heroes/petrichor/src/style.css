@@ -1,0 +1,68 @@
+@font-face{font-family:Anybody;src:url(FONT-anybody) format('woff2');font-weight:100 900;font-stretch:50% 150%}
+@font-face{font-family:Archivo;src:url(FONT-archivo) format('woff2');font-weight:100 900;font-stretch:62% 125%}
+:root{--rain:#e9eeea;--coat:#f6c915;--pine:#0d1210;--wide:118;--pad:clamp(20px,3.1vw,56px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--pine);color:var(--rain);overflow:hidden;font:500 16px/1.45 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button,a{font:inherit;color:inherit;background:none;border:0;text-decoration:none;cursor:pointer}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas:active{cursor:grabbing}
+#poster{position:fixed;inset:0;background:var(--pine) url(POSTER) 66% 50%/cover;opacity:0;pointer-events:none}
+.flat #poster{opacity:1}
+header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 22px) var(--pad) 0;pointer-events:none}
+header>*{pointer-events:auto}
+.mark{font:800 21px/1 Anybody;font-stretch:125%;letter-spacing:-.02em}
+nav{display:flex;gap:6px;margin-right:-12px}
+nav button,#hint,.mark,.foot p{text-shadow:0 0 14px #0b0f0db0,0 1px 3px #0b0f0d80}
+nav button{padding:12px;font-size:15px;min-height:44px;opacity:.86;transition:opacity .2s}
+nav button:hover{opacity:1}
+main{position:fixed;left:var(--pad);bottom:calc(env(safe-area-inset-bottom) + clamp(28px,5vh,56px));pointer-events:none;transition:opacity .7s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+/* A soft shade behind the words, so they read over bright wet rock */
+@media (min-aspect-ratio:85/100){main::before{content:'';position:absolute;z-index:-1;inset:-70px -190px -110px calc(var(--pad)*-1 - 160px);background:radial-gradient(closest-side,#0b0f0d99,#0b0f0d66 45%,#0b0f0d00)}}
+h1{font:780 clamp(54px,6.5vw,124px)/.86 Anybody;letter-spacing:-.045em;font-variation-settings:'wdth' var(--wide);margin-left:-.05em;white-space:nowrap}
+h1 .ln{display:block;overflow:hidden;padding:.06em .08em .13em .05em;margin:-.06em 0 -.13em -.05em}
+h1 .ln>span{display:inline-block;transform:translateY(112%) skewY(5deg);transform-origin:0 100%}
+.ready h1 .ln>span{transform:none;transition:transform 1.25s cubic-bezier(.16,1,.3,1) var(--d,.25s)}
+.ready h1 .ln+.ln>span{--d:.38s}
+.foot{display:flex;align-items:center;gap:28px;margin-top:clamp(20px,3.2vh,34px);opacity:0;transition:opacity 1s .9s}
+.ready .foot{opacity:1}
+.foot p{max-width:21ch;font-size:17px;line-height:1.35}
+.cta{pointer-events:auto;order:-1;background:var(--coat);color:#15150c;font-weight:650;font-size:16px;min-height:52px;padding:0 24px;border-radius:3px;transition:background .2s,transform .2s;white-space:nowrap}
+.cta:hover{background:#ffdc4a}.cta:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--coat);outline-offset:4px;border-radius:3px}
+.cta:focus-visible{outline-color:#fff}
+#hint{position:fixed;right:var(--pad);bottom:calc(env(safe-area-inset-bottom) + clamp(30px,5.4vh,60px));display:flex;gap:12px;align-items:center;font-size:15px;pointer-events:none;opacity:0;transition:opacity .8s 1.6s}
+.ready #hint{opacity:.92}
+#hint i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--rain);position:relative}
+#hint i:after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--coat);transform:scale(var(--held,0));transition:transform .25s}
+.held main{opacity:.0;transform:translateY(14px);transition-duration:.45s,.6s}
+.held #hint{opacity:.92;transition-delay:0s}
+#tour{position:fixed;left:var(--pad);bottom:calc(env(safe-area-inset-bottom) + clamp(28px,5vh,56px));width:min(400px,calc(100vw - 2*var(--pad)));opacity:0;transform:translateY(16px);transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tour main{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.tour #hint{opacity:0;transition-delay:0s}
+.tour #tour{opacity:1;transform:none;transition-delay:.35s;pointer-events:auto}
+.stops{display:flex;flex-direction:column;align-items:flex-start}
+.stops button{font:760 clamp(34px,3.7vw,60px)/1.0 Anybody;letter-spacing:-.035em;font-variation-settings:'wdth' 88;padding:.05em 0;opacity:.5;transition:opacity .25s,font-variation-settings .6s cubic-bezier(.16,1,.3,1)}
+.stops button:hover{opacity:.85}
+.stops button[aria-selected=true]{opacity:1;font-variation-settings:'wdth' 124;color:var(--coat)}
+#line{margin:20px 0 24px;font-size:17px;min-height:4.4em;max-width:34ch;text-shadow:0 0 24px #0b0f0dcc}
+#load{position:fixed;left:var(--pad);right:var(--pad);bottom:calc(env(safe-area-inset-bottom) + 28px);height:2px;background:#ffffff1c;transition:opacity .5s}
+#load b{display:block;height:100%;background:var(--coat);transform:scaleX(var(--p,0));transform-origin:0 0;transition:transform .3s}
+.ready #load{opacity:0}
+.flat #load,.flat #hint,.flat #walk,.flat #pause,.flat #sound{display:none}
+@media(max-aspect-ratio:85/100){
+ main{top:calc(env(safe-area-inset-top) + 84px);bottom:auto;right:var(--pad)}
+ /* A moving main would drag the fixed button row up to the headline, so on a phone it only fades */
+ main,.held main{transform:none;transition:opacity .45s}
+ h1{font-size:min(17vw,11.6vh)}
+ .foot{position:fixed;left:var(--pad);right:var(--pad);bottom:calc(env(safe-area-inset-bottom) + 24px);margin:0;gap:16px;justify-content:space-between}
+ .foot p{font-size:15px}
+ .cta{padding:0 18px;font-size:15px}
+ #hint{right:auto;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 98px);white-space:nowrap}
+ #line{min-height:4.4em;font-size:16px;margin:14px 0 18px}
+ .stops{flex-direction:row;gap:0 min(3.6vw,18px)}.stops button{font-size:min(5.8vw,30px);min-height:44px}
+}
+@media(max-height:560px) and (min-aspect-ratio:1/1){h1{font-size:min(6.5vw,15vh)}#line{min-height:0}.stops button{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*,*:after{transition-duration:.01s!important;transition-delay:0s!important}}
+/* The small labels cross bright cloud and wet, sunlit rock */
+#hint span,header button{text-shadow:0 1px 2px #000b,0 0 12px #0009,0 0 26px #0006}
+#hint,header button{color:#fff}

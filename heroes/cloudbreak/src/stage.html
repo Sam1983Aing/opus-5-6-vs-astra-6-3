@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cloudbreak · Outrun the rain</title><meta name="theme-color" content="#101f22">
+<style>/*STYLES*/</style></head>
+<body class="starting" aria-busy="true">
+<img src="data:image/png;base64,:plate:" id="pass" alt="">
+<!--FIRST_FRAME-->
+<canvas id="view" tabindex="0" role="img" aria-keyshortcuts="Space ArrowLeft ArrowRight ArrowUp ArrowDown + -" aria-label="Live mountain bike descent. Hold to freeze and drag to orbit. Pinch or use the wheel to zoom. You can also hold Space and use the arrow keys."></canvas>
+<div class="shade"></div>
+<header>
+<div class="brand"><svg viewBox="0 0 53 32" fill="currentColor" aria-hidden="true"><path d="M0 30 22 2h10L10 30Zm15 0L37 2h6l9 28H41l-5-15-12 15Z"/><path d="M29 30 35 22 38 30Z"/></svg>CLOUDBREAK</div>
+<div class="actions">
+<button id="pause" class="round" aria-label="Pause ride" title="Pause ride"><svg viewBox="0 0 24 24"><path class="playing" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="paused" d="M6 3l14 9-14 9z"/></svg></button>
+<button id="full" class="round" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+</div></header>
+<main>
+<section id="cover">
+<div class="tag"><i></i>Carve 160<span>/</span>Electric enduro</div>
+<h1><span>Outrun</span><br><span>the <em>rain</em></span></h1>
+<button id="tour" class="cta">Explore the bike <svg viewBox="0 0 26 20"><path d="M1 10h23m-9-8 9 8-9 8"/></svg></button>
+</section>
+<section id="parts" inert>
+<div class="tag"><i></i>Carve 160<span>/</span>
+<label class="rate" title="Tour speed">
+<select id="rate" aria-label="Tour speed">
+<option value=".05">0.05×</option>
+<option value=".10" selected>0.10×</option>
+<option value=".25">0.25×</option>
+<option value=".50">0.50×</option>
+</select>
+<svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>
+</label></div>
+<h2 id="name" aria-live="polite"></h2>
+<p id="detail"></p>
+<div class="nav">
+<button id="prev" class="round" aria-label="Previous component"><svg viewBox="0 0 20 20"><path d="m13 3-7 7 7 7"/></svg></button>
+<span id="index" aria-live="off"></span>
+<button id="next" class="round" aria-label="Next component"><svg viewBox="0 0 20 20"><path d="m7 3 7 7-7 7"/></svg></button>
+<button id="auto" type="button" role="switch" aria-checked="true" aria-label="Advance tour automatically" title="Advance tour automatically"><span></span>Auto</button>
+</div>
+</section>
+</main>
+<footer>
+<button id="hold" title="Hold to freeze, then drag to orbit" aria-label="Hold to freeze and drag to orbit">
+<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+<circle class="echo" cx="20" cy="20" r="18" stroke-opacity=".55"/><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="5.5" stroke="none" fill="currentColor"/></svg>
+<svg class="orbit-icon" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M25 26C11 28 2 24 2 20s7-7 18-7 18 3 18 7c0 2-2.3 4.2-5.7 5.2M20 21l5 5-5 5"/><circle cx="20" cy="14" r="4" stroke="none" fill="currentColor"/></svg>
+<span id="hint">Hold to freeze</span>
+</button>
+<button id="return" class="cta" hidden>Back to ride <svg viewBox="0 0 26 20"><path d="M1 10h23m-9-8 9 8-9 8"/></svg></button>
+<nav id="chapters" aria-label="Bike components" hidden></nav>
+<div class="track">
+<button id="replay" title="Replay the splash" aria-label="Replay the splash">
+<span class="replay-caption">
+<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v6h6M3.1 9A7.1 7.1 0 1 1 5 15.1"/></svg>Replay splash
+</span>
+<svg class="profile" viewBox="0 0 180 44" preserveAspectRatio="none" aria-hidden="true"><path id="grade" stroke="#ffffffad" fill="none" stroke-width="1.35" vector-effect="non-scaling-stroke"/><path id="run" fill="none" stroke="currentColor" stroke-width="1.65" pathLength="1" vector-effect="non-scaling-stroke"/><ellipse id="pin" rx="3.8" ry="7.8" fill="currentColor"/></svg>
+</button>
+<div class="speed"><b id="km">34</b> KM/H</div>
+</div>
+<div id="zoomHint" aria-hidden="true"><span>Scroll</span><span>Pinch</span> to zoom</div>
+</footer>
+<div id="status" role="status">Preparing ride</div>
+<script>/*RIDE*/</script></body></html>
