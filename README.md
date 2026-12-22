@@ -11,6 +11,8 @@ Two real time 3D mountain bike heroes with the same idea: a downhill ride that n
 
 [![Petrichor on the left, Cloudbreak on the right](og.jpg)](https://sam1983aing.github.io/opus-5-6-vs-astra-6-3/)
 
+🔥 Muse Video 2 is free for 7 days on all Higgsfield plans, for new accounts through my link 👉 https://higgsfield.ai/ab/lzkrcc
+
 ## What is on the detail sheet
 
 - A starter prompt to build your own version, with three follow-ups
